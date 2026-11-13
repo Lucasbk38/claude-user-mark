@@ -1,0 +1,13 @@
+{
+  "name": "claude-user-mark",
+  "owner": {
+    "name": "Lucasbk38"
+  },
+  "plugins": [
+    {
+      "name": "user-mark",
+      "source": "./",
+      "description": "Marks your own messages in the transcript with a thin coloured bar instead of an opaque background"
+    }
+  ]
+}

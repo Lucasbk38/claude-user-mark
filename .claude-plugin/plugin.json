@@ -1,0 +1,47 @@
+{
+  "name": "user-mark",
+  "version": "0.1.0",
+  "description": "Marks your own messages in the transcript with a thin coloured bar on the left (your Starship prompt colour) instead of an opaque background, so they stand out when scrolling a translucent terminal",
+  "userConfig": {
+    "source": {
+      "type": "string",
+      "title": "Bar colour source",
+      "description": "starship = the active Starship palette; ghostty = the Ghostty theme's palette; theme = a Claude Code theme key (follows light/dark); or a #rrggbb colour.",
+      "default": "starship"
+    },
+    "starshipKey": {
+      "type": "string",
+      "title": "Starship palette entry",
+      "description": "Which entry of the active [palettes.*] table colours the bar: git-fg is the soft tone, dir the strong prompt colour.",
+      "default": "git-fg"
+    },
+    "ghosttyIndex": {
+      "type": "number",
+      "title": "Ghostty palette slot",
+      "description": "Palette slot (0-15) of the Ghostty theme, used when Starship gives no colour.",
+      "default": 4
+    },
+    "fallback": {
+      "type": "string",
+      "title": "Fallback theme key",
+      "description": "Claude Code theme key used when no config gives a colour.",
+      "default": "suggestion"
+    },
+    "bar": {
+      "type": "string",
+      "title": "Bar character",
+      "description": "Drawn before each line of your messages: ▏ thinnest, ▎ thin, ▍ medium, │ line.",
+      "default": "▎"
+    },
+    "dim": {
+      "type": "boolean",
+      "title": "Dim bar",
+      "description": "Draw the bar dimmed, for an even quieter mark.",
+      "default": false
+    }
+  },
+  "author": {
+    "name": "Lucasbk38"
+  },
+  "license": "MIT"
+}
