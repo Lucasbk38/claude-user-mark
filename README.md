@@ -15,6 +15,15 @@ Claude Code draws your prompts on a full-width opaque background band. Over a te
 - The text keeps the terminal's own foreground, so it matches your terminal theme. Prompts wrap to the window width with the bar on every line.
 - Only prompts you typed (or sent from the Remote Control bridge) are restyled. Task notifications, messages from other agents, and the desktop, VS Code and mobile surfaces keep Claude Code's own drawing.
 
+## Limits
+
+Two rows showing your prompt are drawn by Claude Code alone and are not open to mods (no `ui.render` component is raised for them), so they keep the engine's opaque `userMessageBackground` band and get no bar:
+
+- the row of a **slash command** you sent (`/dispatch …`, `/plan …`); only its queued placeholder gets the bar;
+- the **sticky header** that repeats your last prompt at the top of the screen when you scroll up in fullscreen mode.
+
+Their background comes from your Claude Code theme's `userMessageBackground`; a custom theme cannot make it transparent (`transparent`, `default` and `ansi:default` fall back to the base theme's grey).
+
 ## Options
 
 | Option | Default | |
