@@ -4,7 +4,11 @@
 const WIDE = /[ᄀ-ᅟ⺀-꓏가-힣豈-﫿︰-﹏＀-｠￠-￦]|\p{Extended_Pictographic}/u
 const ZERO = /\p{Mn}|\p{Me}|[​-‏️]/u
 
+// Wrapping measures every line again for each word, on every draw: plain ASCII is as wide as it is long.
+const PLAIN = /^[\x00-\x7f]*$/
+
 export const cells = (s: string) => {
+  if (PLAIN.test(s)) return s.length
   let n = 0
   for (const ch of s) n += ZERO.test(ch) ? 0 : WIDE.test(ch) ? 2 : 1
   return n

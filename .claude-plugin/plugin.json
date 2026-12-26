@@ -1,6 +1,6 @@
 {
   "name": "user-mark",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Marks your own messages in the transcript with a thin coloured bar on the left (your Starship prompt colour) instead of an opaque background, so they stand out when scrolling a translucent terminal",
   "userConfig": {
     "source": {
