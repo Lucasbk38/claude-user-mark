@@ -1,6 +1,7 @@
 import type { EngineInterface, Register } from 'claude-code'
 
 import { fromStarship, ghosttyPalette, ghosttyTheme } from './colors'
+import { caption, parts } from './pasted'
 import { wrap } from './wrap'
 
 // Marks the person's own messages in the transcript with a thin bar down
@@ -89,15 +90,22 @@ export const register: Register = (on, options) => {
     if (e.surface !== 'terminal' || (kind !== 'composer' && kind !== 'bridge')) return next(e)
     const { Box, Text } = $.ui.resolve(e)
     const width = (e.viewport?.columns ?? 80) - 3 // the bar, its space, a margin
-    const lines = wrap(e.props.text.replace(/\s+$/, ''), width)
     return (
       <Box flexDirection="column" marginTop={1}>
-        {lines.map((line, i) => (
-          <Box key={`l${i}`}>
-            <Text color={barColor} dimColor={DIM}>{BAR} </Text>
-            <Text>{line || ' '}</Text>
-          </Box>
-        ))}
+        {parts(e.props.text).flatMap((part, n) => [
+          part.isPasted ? (
+            <Box key={`p${n}`}>
+              <Text color={barColor} dimColor>{BAR} </Text>
+              <Text dimColor italic>{caption(part.text)}</Text>
+            </Box>
+          ) : null,
+          ...wrap(part.text, width).map((line, i) => (
+            <Box key={`l${n}-${i}`}>
+              <Text color={barColor} dimColor={DIM || part.isPasted}>{BAR} </Text>
+              <Text dimColor={part.isPasted}>{line || ' '}</Text>
+            </Box>
+          )),
+        ])}
       </Box>
     )
   })

@@ -88,3 +88,24 @@ test('notifications and other surfaces keep the engine row', async ($, on) => {
     await ui.unmount()
   }
 })
+
+test('pasted text is grey under a caption, without its tags', async ($, on) => {
+  engine(on, { '/h/.config/starship.toml': STARSHIP })
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  const ui = await $.ui.mount(row('look at this\n\n<pasted_content id="01b2">\nconst a = 1\nconst b = 2\n</pasted_content id="01b2">\nthen fix it'))
+  expect(await ui.find({ type: 'Text', text: /pasted_content/ })).toBeUndefined()
+  expect((await ui.find({ type: 'Text', text: 'pasted, 2 lines' }))?.props.dimColor).toBe(true)
+  expect((await ui.find({ type: 'Text', text: 'const b = 2' }))?.props.dimColor).toBe(true)
+  expect((await ui.find({ type: 'Text', text: 'look at this' }))?.props.dimColor).toBeFalsy()
+  expect((await ui.find({ type: 'Text', text: 'then fix it' }))?.props.dimColor).toBeFalsy()
+  expect((await bars(ui)).length).toBe(5)
+  await ui.unmount()
+})
+
+test('a tag that is typed and never closed stays as written', async ($, on) => {
+  engine(on, { '/h/.config/starship.toml': STARSHIP })
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  const ui = await $.ui.mount(row('what is <pasted_content id="1"> ?'))
+  expect(await ui.find({ type: 'Text', text: 'what is <pasted_content id="1"> ?' })).toBeDefined()
+  await ui.unmount()
+})
